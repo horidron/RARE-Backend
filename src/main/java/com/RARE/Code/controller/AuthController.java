@@ -79,6 +79,14 @@ public class AuthController {
     }
 
     @GetMapping("/me")
+    public ResponseEntity<Void> me2(@RequestBody LoginRequest loginRequest,
+                                    HttpServletRequest httpServletRequest,
+                                    HttpServletResponse httpServletResponse){
+        Authentication authentication = SecurityContextHolder.getContextHolderStrategy().getContext().getAuthentication();
+        return null;
+    }
+
+    @GetMapping("/me")
     public UserProfileResponse me() {
         return userService.getProfile(currentUser.require().getId());
     }
